@@ -27,7 +27,7 @@ test:
     # system libs for PySide6 wheels (offscreen) in the slim container
     - apt-get update -qq && apt-get install -y -qq --no-install-recommends libglib2.0-0 libgl1 libegl1 libdbus-1-3 libxkbcommon0 libfontconfig1 >/dev/null
     - python3 -m venv .venv
-    - . .venv/bin/activate
+    - ". .venv/bin/activate"
     - pip install -U pip -q
     - pip install -e ".[qt]" -q
     - pip install pytest -q
@@ -47,9 +47,9 @@ build:
   needs: ["test"]
   script:
     - ./scripts/build-deb.sh
-    - VERSION="$(scripts/derive-version.sh)"
-    - test -f "dist/drivelinux_${VERSION}-1_all.deb"
-    - echo "Artefatto atteso presente: dist/drivelinux_${VERSION}-1_all.deb"
+    - 'export VERSION="$(scripts/derive-version.sh)"'
+    - 'test -f "dist/drivelinux_${VERSION}-1_all.deb"'
+    - 'echo "Artefatto atteso presente: dist/drivelinux_${VERSION}-1_all.deb"'
   artifacts:
     paths:
       - dist/*.deb
@@ -60,11 +60,11 @@ publish:
   <<: *run_on_tag
   needs: ["build"]
   script:
-    - VERSION="$(scripts/derive-version.sh)"
-    - 'AUTH="Authorization: Bearer ${CI_JOB_TOKEN}"'
+    - 'export VERSION="$(scripts/derive-version.sh)"'
+    - 'export AUTH="Authorization: Bearer ${CI_JOB_TOKEN}"'
     - >-
       curl --fail --silent --show-error
       --upload-file "dist/drivelinux_${VERSION}-1_all.deb"
       --header "${AUTH}"
       "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/drivelinux/${CI_COMMIT_TAG}/drivelinux_${VERSION}-1_all.deb"
-    - echo "Pubblicato su Generic Packages: drivelinux/${CI_COMMIT_TAG}"
+    - 'echo "Pubblicato su Generic Packages: drivelinux/${CI_COMMIT_TAG}"'
