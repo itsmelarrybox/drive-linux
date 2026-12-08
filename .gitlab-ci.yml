@@ -15,6 +15,7 @@ stages:
 
 test:
   stage: test
+  image: python:3.12-bookworm
   <<: *run_on_tag
   variables:
     QT_QPA_PLATFORM: "offscreen"
@@ -43,6 +44,7 @@ test:
 
 build:
   stage: build
+  image: python:3.12-bookworm
   <<: *run_on_tag
   needs: ["test"]
   script:
@@ -57,6 +59,7 @@ build:
 
 publish:
   stage: publish
+  image: python:3.12-bookworm
   <<: *run_on_tag
   needs: ["build"]
   script:
