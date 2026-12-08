@@ -1,0 +1,19 @@
+#!/bin/sh
+# postinst: show the prerequisite notices after install (task 1.4 + user
+# decision 2026-12-08: PySide6 documented, not auto-installed) and refresh
+# desktop/icon caches. Terminal output in English per CODING.md.
+set -e
+echo ""
+echo "drive-linux installed."
+echo "PREREQUISITES - the package does NOT install these automatically:"
+echo "  1. Proton Drive CLI (command: proton-drive). Download:"
+echo "     https://proton.me/download/drive/cli"
+echo "  2. PySide6 for the GUI (config window + system tray):"
+echo "     pip install PySide6 --break-system-packages   (or use a venv)"
+echo ""
+if command -v update-desktop-database >/dev/null 2>&1; then
+  update-desktop-database /usr/share/applications || true
+fi
+if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+  gtk-update-icon-cache -q /usr/share/icons/hicolor || true
+fi

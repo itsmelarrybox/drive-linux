@@ -1,0 +1,30 @@
+.TH DRIVELINUX 1 "2026-12-08" "drivelinux 0.1.0" "User Commands"
+.SH NAME
+drivelinux \- backup automatico di directory su Proton Drive
+.SH DESCRIPTION
+.B drivelinux
+osserva le directory protette (watchdog/inotify), esegue backup incrementali
+verso Proton Drive tramite la CLI ufficiale di Proton (comando
+.BR proton-drive )
+e mostra lo stato nel vassoio di sistema.
+.SH AVVIO
+L'applicazione si avvia dal menu ("Drive Linux Tray") o con:
+.PP
+.nf
+/usr/bin/python3 \-m drivelinux.trayapp
+.fi
+.SH LOG
+Lo stato del backup si trova in ~/.local/state/drive-linux/state.json;
+i log del demone in ~/.local/state/drive-linux/.
+.SH FILES
+~/.config/drive-linux/config.toml \- configurazione (directory protette)
+.br
+~/.config/autostart/drivelinux\-tray.desktop \- autostart di sessione (toggle in finestra)
+.SH PREREQUISITO
+Serve la CLI di Proton Drive (comando
+.BR proton-drive ):
+scaricala da https://proton.me/download/drive/cli \- senza la CLI
+il tray esce subito con messaggio su stderr (exit code 4).
+.SH SEE ALSO
+La finestra di configurazione ("Directory protette") gestisce directory,
+stato demone e l'avvio automatico al login.

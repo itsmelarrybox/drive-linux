@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- drive-linux tray icon — uploading (light theme). Hand-drawn for this project; color from the US2/US3 semantic map. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<path d="M24 8 A16 16 0 1 1 10 16" fill="none" stroke="#1565c0" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M10 8 V17 H19" fill="none" stroke="#1565c0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 30 V18 M18 24 L24 17 L30 24" fill="none" stroke="#1565c0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

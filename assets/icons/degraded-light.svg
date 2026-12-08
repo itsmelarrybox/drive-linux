@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- drive-linux tray icon — degraded (light theme). Hand-drawn for this project; color from the US2/US3 semantic map. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<path d="M24 6 L40 12 V26 C40 34 33 40 24 43 C15 40 8 34 8 26 V12 Z" fill="none" stroke="#c6640a" stroke-width="4"/>
+<path d="M24 14 L20 24 H27 L23 34" fill="none" stroke="#c6640a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

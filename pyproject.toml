@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+license = {text = "MIT"}
+name = "drivelinux"
+version = "0.1.0"
+description = "Wrapper attorno a proton-drive-cli: backup automatico di directory su Proton Drive"
+requires-python = ">=3.10"
+dependencies = [
+    "watchdog>=4.0",
+]
+
+[project.optional-dependencies]
+qt = [
+    "PySide6>=6.6",
+]
+
+[project.scripts]
+drivelinux-daemon = "drivelinux.daemon:main"
+
+[tool.setuptools.packages.find]
+include = ["drivelinux*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

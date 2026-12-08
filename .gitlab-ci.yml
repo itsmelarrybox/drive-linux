@@ -1,0 +1,67 @@
+# CI pipeline — drive-linux (change ts1-ci-pipeline)
+# Trigger: SOLO tag v* protetti. Push su branch non innescano nulla.
+# Sequenza: test (suite completa, Qt offscreen) -> build (scripts/build-deb.sh)
+#           -> publish (GitLab Generic Packages via CI_JOB_TOKEN).
+# Documentazione: README.md, sezione "Pipeline CI".
+
+stages:
+  - test
+  - build
+  - publish
+
+.run_on_tag: &run_on_tag
+  rules:
+    - if: '$CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+/'
+
+test:
+  stage: test
+  <<: *run_on_tag
+  variables:
+    QT_QPA_PLATFORM: "offscreen"
+    PIP_CACHE_DIR: ".pip-cache"
+  cache:
+    key: pip-cache
+    paths:
+      - .pip-cache/
+  script:
+    - python3 -m venv .venv
+    - . .venv/bin/activate
+    - pip install -U pip
+    - pip install -e ".[qt]"
+    - python -c "import PySide6; print('PySide6 importabile:', PySide6.__version__)"
+    - pytest -q tests/
+  artifacts:
+    when: always
+    reports:
+      junit: junit.xml
+    paths:
+      - junit.xml
+    expire_in: 1 week
+
+build:
+  stage: build
+  <<: *run_on_tag
+  needs: ["test"]
+  script:
+    - ./scripts/build-deb.sh
+    - VERSION="$(scripts/derive-version.sh)"
+    - test -f "dist/drivelinux_${VERSION}-1_all.deb"
+    - echo "Artefatto atteso presente: dist/drivelinux_${VERSION}-1_all.deb"
+  artifacts:
+    paths:
+      - dist/*.deb
+    expire_in: 1 week
+
+publish:
+  stage: publish
+  <<: *run_on_tag
+  needs: ["build"]
+  script:
+    - VERSION="$(scripts/derive-version.sh)"
+    - 'AUTH="Authorization: Bearer ${CI_JOB_TOKEN}"'
+    - >-
+      curl --fail --silent --show-error
+      --upload-file "dist/drivelinux_${VERSION}-1_all.deb"
+      --header "${AUTH}"
+      "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/drivelinux/${CI_COMMIT_TAG}/drivelinux_${VERSION}-1_all.deb"
+    - echo "Pubblicato su Generic Packages: drivelinux/${CI_COMMIT_TAG}"

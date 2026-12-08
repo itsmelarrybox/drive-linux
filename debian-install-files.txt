@@ -1,0 +1,8 @@
+# Install file list (change ts1-deb-package task 1.2). Staging performed by
+# scripts/build-deb.sh (task 1.3); this file documents the mapping source->dest.
+usr/lib/python3/dist-packages/drivelinux/          <- drivelinux/*.py (+ qtapp/, trayapp/) and drivelinux/assets/ (state icons + app icon, package-data copy for runtime resolution)
+usr/share/applications/drivelinux-tray.desktop     <- assets/drivelinux-tray.desktop
+usr/share/icons/hicolor/{24x24,48x48,128x128}/apps/drivelinux.png    <- assets/icons/app/drivelinux-{24,48,128}.png
+usr/share/icons/hicolor/scalable/apps/drivelinux.svg               <- assets/icons/app/drivelinux.svg
+usr/share/icons/hicolor/scalable/status/{kind}-{theme}.svg         <- assets/icons/{kind}-{theme}.svg (12 state icons)
+usr/share/man/man1/drivelinux.1                     <- man/drivelinux.1

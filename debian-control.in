@@ -1,0 +1,21 @@
+Package: drivelinux
+Version: @VERSION@-1
+Architecture: all
+Maintainer: Lorenzo <lorenzo@localhost>
+Section: utils
+Priority: optional
+Depends: python3 (>= 3.10), python3-watchdog
+Suggests: python3-pyside6.qtwidgets
+Description: Wrapper attorno a proton-drive-cli: backup automatico di directory su Proton Drive
+ drive-linux osserva le directory protette (watchdog/inotify), esegue backup
+ incrementali verso Proton Drive tramite la CLI ufficiale di Proton
+ (comando: proton-drive) e mostra lo stato nel vassoio di sistema.
+ .
+ NOTE: the Proton Drive CLI (binary 'proton-drive') is REQUIRED and is NOT
+ installed by this package (it is not distributed by Debian/Ubuntu).
+ Download it from https://proton.me/download/drive/cli
+ .
+ NOTE: the graphical configuration window and system tray need PySide6,
+ which is NOT pulled in automatically (on some distros the repo version is
+ ABI-incompatible with the installed Qt, e.g. TUXEDO OS). Install it with:
+ pip install PySide6 --break-system-packages   (or inside your venv)

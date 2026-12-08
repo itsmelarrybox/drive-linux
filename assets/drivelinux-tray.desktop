@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Drive Linux Tray
+GenericName=Proton Drive backup tray
+Comment=System tray indicator for drivelinux (backup daemon status)
+Exec=/usr/bin/python3 -m drivelinux.trayapp
+TryExec=/usr/bin/python3
+Terminal=false
+Categories=Utility;
+Icon=drivelinux
+StartupWMClass=drivelinux
+X-KDE-autostart-after=panel
+StartupNotify=false
+X-GNOME-Autostart-enabled=true

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Drivelinux app icon: solid purple cloud on white, purple rounded border (2026-12-08) -->
+  <rect x="6" y="6" width="116" height="116" rx="22" ry="22"
+        fill="#ffffff" stroke="#6d4aff" stroke-width="8"/>
+  <path d="M 38 86 A 13 13 0 1 1 42 62 A 15 15 0 1 1 70 60 A 11 11 0 1 1 82 86 Z"
+        fill="#6d4aff" stroke="#6d4aff" stroke-width="10"
+        stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
