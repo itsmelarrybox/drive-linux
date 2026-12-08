@@ -24,12 +24,15 @@ test:
     paths:
       - .pip-cache/
   script:
+    # system libs for PySide6 wheels (offscreen) in the slim container
+    - apt-get update -qq && apt-get install -y -qq --no-install-recommends libglib2.0-0 libgl1 libegl1 libdbus-1-3 libxkbcommon0 libfontconfig1 >/dev/null
     - python3 -m venv .venv
     - . .venv/bin/activate
-    - pip install -U pip
-    - pip install -e ".[qt]"
+    - pip install -U pip -q
+    - pip install -e ".[qt]" -q
+    - pip install pytest -q
     - python -c "import PySide6; print('PySide6 importabile:', PySide6.__version__)"
-    - pytest -q tests/
+    - pytest -q --junitxml=junit.xml tests/
   artifacts:
     when: always
     reports:
