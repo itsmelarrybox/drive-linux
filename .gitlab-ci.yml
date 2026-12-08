@@ -19,6 +19,7 @@ test:
   <<: *run_on_tag
   variables:
     QT_QPA_PLATFORM: "offscreen"
+    TZ: "Europe/Rome"
     PIP_CACHE_DIR: ".pip-cache"
   cache:
     key: pip-cache

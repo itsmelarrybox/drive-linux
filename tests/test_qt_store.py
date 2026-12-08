@@ -6,10 +6,16 @@ importing store directly and by absence of any Qt import in the module.
 
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
 import pytest
+
+# CI runs as root inside the container; root ignores permission bits.
+requires_permissions = pytest.mark.skipif(
+    os.geteuid() == 0, reason="root bypasses permission bits (CI container)"
+)
 
 from drivelinux.qtapp.store import (
     AddRejected,
@@ -116,6 +122,7 @@ class TestReadStoredConfig:
         with pytest.raises(QtConfigError, match="invalido"):
             read_stored_config(p)
 
+    @requires_permissions
     def test_unreadable_raises(self, tmp_path):
         p = write(tmp_path, VALID)
         p.chmod(0o000)
@@ -280,6 +287,7 @@ class TestWriteConfig:
             store.write_config(p)
         assert p.read_bytes() == before  # target untouched on failure
 
+    @requires_permissions
     def test_failure_leaves_target_intact(self, tmp_path, monkeypatch):
         p = self.make_config(tmp_path, monkeypatch, ["Doc"])
         stored = read_stored_config(p)
@@ -506,6 +514,7 @@ class TestApplyFlow:
         assert read_stored_config(p).directories == (tmp_path / "Doc", tmp_path / "Foto")
         assert any("scrittura" in s for s in statuses)
 
+    @requires_permissions
     def test_write_failure_means_no_restart(self, tmp_path, monkeypatch):
         ctrl, fake, p, store = make_controller(tmp_path, monkeypatch)
         # Make the write fail: point the controller at an unwritable directory.

@@ -2,9 +2,17 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import pytest
+
+# CI runs the suite as root inside the container; root ignores POSIX
+# permission bits, so permission-based tests cannot fail there (they
+# still run as normal user locally). Skip them under root.
+requires_permissions = pytest.mark.skipif(
+    os.geteuid() == 0, reason="root bypasses permission bits (CI container)"
+)
 
 from drivelinux.config import (
     DEFAULT_DEBOUNCE_SECONDS,
@@ -55,6 +63,7 @@ def test_config_absent_exits(tmp_path: Path) -> None:
         load_config(tmp_path / "missing.toml")
 
 
+@requires_permissions
 def test_config_unreadable_permission(tmp_path: Path) -> None:
     p = write_config(tmp_path, VALID)
     p.chmod(0o000)
