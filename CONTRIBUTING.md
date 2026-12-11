@@ -24,11 +24,10 @@ feat(config): config loader + normalizzatore (task 1.3)
 test(invoker): stub CLI per tutte le strategie
 ```
 
-Ogni commit referenzia il task OpenSpec di `openspec/changes/us1-core-backup/tasks.md` quando applicabile.
-
 ## Flusso
 
-1. Modifiche solo per task dichiarati nella sessione di delivery corrente.
-2. Prova prima del commit: comando/test eseguito con esito positivo.
-3. Commit dopo ogni task completo, non cumulativi su più task.
-4. Nessun push previsto: repo locale su host1, snapshot su `~/Workspace/Archivio/` a chiusura.
+1. Fork del repository e branch dedicato per ogni modifica.
+2. Prova prima di ogni commit: test o comando eseguito con esito positivo.
+3. Commit piccoli e focalizzati, uno per attività, formato Conventional.
+4. Merge request su GitLab con una descrizione del problema o della funzione.
+5. Nessuna push diretta sul ramo principale: tutto passa da merge request.

@@ -2,7 +2,12 @@
 
 Backup automatico e continuo di directory locali su **Proton Drive**, per Linux, con integrazione nel desktop (system tray) e finestra di configurazione grafica.
 
-> Progetto in sviluppo. Il nome è provvisorio: pull request benvenute, anche per il nome.
+> [!NOTE]
+> **Progetto non ufficiale e in fase alfa.** Drive Linux non è affiliato a
+> Proton AG né endorsed da Proton: è un progetto indipendente che usa la
+> CLI ufficiale di Proton Drive. Funzionalità incompleta, API in evoluzione:
+> usalo come esperimento, non come unico strumento di backup. I tuoi dati
+> restano tuoi; prova su directory non critiche prima di fidarti.
 
 ## Che cosa fa
 
@@ -11,12 +16,22 @@ Backup automatico e continuo di directory locali su **Proton Drive**, per Linux,
 - **System tray** (KDE/Plasma e ambienti compatibili StatusNotifierItem): icona con stato (idle / uploading / guasto), avvio automatico con la sessione, tooltip con l'ultimo upload riuscito.
 - **Finestra di configurazione** (PySide6/Qt): elenco delle directory protette, aggiunta e rimozione.
 
+## Perché esiste
+
+Le directory importanti finivano caricate a mano dal browser, con copie in
+sovrapposizione e nessuna continuità tra due computer. Drive Linux nasce per
+essere **zero-interazione**: si configura una volta, parte con la sessione, e
+da lì il backup avviene da solo. Il progetto cresce per incrementi piccoli e
+verificati (Spec-Driven Development): prima il backup di una directory, poi
+la configurazione grafica, poi il systray. Feedback, bug e idee sono
+[benvenuti come issue](https://gitlab.com/LarryBros/drive-linux/-/issues).
+
 ## Requisiti
 
 - Linux (testato su TUXEDO OS 24.04, Ubuntu-based)
 - Python 3.12+
-- [proton-drive-cli](https://github.com/protonpass?tab=repositories) configurato e autenticato (`proton-drive-cli` nel PATH) — [download ufficiale](https://proton.me/download/drive/cli)
-- Per la GUI: PySide6 (`pip install ".[qt]"`)
+- [proton-drive-cli](https://proton.me/download/drive/cli) — download e installazione ufficiali; configurato e autenticato (`proton-drive-cli` nel PATH)
+- Per la GUI: PySide6 (`pip install \".[qt]\"`)
 
 ### Perché PySide6 e la CLI non vengono installate automaticamente
 
@@ -35,7 +50,12 @@ silenziosa.
 
 ### Dal pacchetto .deb (consigliata)
 
+Il pacchetto della release in corso è scaricabile dalla pagina
+[Packages](https://gitlab.com/LarryBros/drive-linux/-/packages) del
+progetto (costruito dalla pipeline CI a ogni tag `v*`):
+
 ```bash
+wget <URL-del-pacchetto-da-Packages> -O drivelinux_0.1.0-1_all.deb
 sudo apt-get install -y ./drivelinux_0.1.0-1_all.deb
 ```
 
@@ -49,7 +69,7 @@ L'avvio automatico al login non viene imposto: si attiva dal toggle
 ### Da sorgente (pip)
 
 ```bash
-git clone <URL-del-repo>
+git clone https://gitlab.com/LarryBros/drive-linux.git
 cd drive-linux
 pip install .
 ```
@@ -79,7 +99,7 @@ Per la tray con avvio automatico, copia `assets/drivelinux-tray.desktop` in `~/.
 
 ## Contribuire
 
-Leggi [CONTRIBUTING.md](CONTRIBUTING.md) e [CODING.md](CODING.md): convenzioni di commit (Conventional Commits) e stile del codice.
+Leggi [CONTRIBUTING.md](CONTRIBUTING.md) e [CODING.md](CODING.md): convenzioni di commit (Conventional Commits) e stile del codice. Contributi via merge request su GitLab. Il nome del progetto è provvisorio: proposte benvenute anche per quello.
 
 ## Licenza
 

@@ -1,7 +1,7 @@
 Package: drivelinux
 Version: @VERSION@-1
 Architecture: all
-Maintainer: Lorenzo <lorenzo@localhost>
+Maintainer: Larry Bros <44426559-LarryBros@users.noreply.gitlab.com>
 Section: utils
 Priority: optional
 Depends: python3 (>= 3.10), python3-watchdog
