@@ -55,7 +55,7 @@ Il pacchetto della release in corso è scaricabile dalla pagina
 progetto (costruito dalla pipeline CI a ogni tag `v*`):
 
 ```bash
-wget <URL-del-pacchetto-da-Packages> -O drivelinux_0.1.0-1_all.deb
+wget https://gitlab.com/api/v4/projects/90050357/packages/generic/drivelinux/v0.1.0/drivelinux_0.1.0-1_all.deb
 sudo apt-get install -y ./drivelinux_0.1.0-1_all.deb
 ```
 
